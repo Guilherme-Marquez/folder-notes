@@ -1,5 +1,7 @@
 # Folder Notes GNOME Shell Extension
 
+![Screenshot](folder-notes-screenshot.png)
+
 **Folder Notes** lets you organize text notes in folders directly from the GNOME Shell panel.  
 Create, edit, rename, and delete notes and folders with a simple menu interface.  
 Choose between light and dark themes for comfortable viewing.
