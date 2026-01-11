@@ -1,0 +1,80 @@
+/* Menu containers */
+.notes-menu,
+.notes-submenu {
+    background-color: #000000;
+    border-radius: 18px;
+}
+
+.notes-menu { min-width: 600px; }
+.notes-submenu { border-radius: 0; }
+
+.notes-menu.light,
+.notes-submenu.light {
+    background-color: #ffffff;
+}
+
+/* Input fields */
+.notes-input {
+    min-width: 450px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.light .notes-input {
+    background-color: rgba(0, 0, 0, 0.1);
+    color: #000000;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-warning,
+.btn-danger {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 11px;
+    background-color: transparent;
+    border: 2px solid;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.btn-primary { border-color: #4CAF50; color: #4CAF50; }
+.btn-warning { border-color: #FF9800; color: #FF9800; }
+.btn-danger { border-color: #f44336; color: #f44336; }
+
+/* Remove all popup menu hover/focus effects. They reduce readability with the color themes */
+.popup-menu-item,
+.popup-menu-item:hover,
+.popup-menu-item:active,
+.popup-menu-item:focus,
+.popup-menu-item:insensitive {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Text colors */
+.notes-menu StLabel,
+.notes-submenu StLabel {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.notes-menu.light StLabel,
+.notes-submenu.light StLabel {
+    color: #000000;
+}
+
+/* Folder name container. This pushes the rename and delete buttons to the right */
+.folder-name-container {
+    min-width: 400px;
+}
+
+/* Text editor */
+
+.notes-editor-title {
+    font-size: 22px;
+    font-weight: bold;
+}

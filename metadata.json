@@ -1,0 +1,11 @@
+{
+  "uuid": "folder-notes@pmetis.opendev",
+  "name": "Folder Notes",
+  "description": "Manage notes directly from the GNOME Shell panel. Add, edit, and delete notes.",
+  "shell-version": [
+    "46",
+    "48"
+  ],
+  "version": 1,
+  "main": "extension.js"
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.folder-notes" path="/org/gnome/shell/extensions/folder-notes/">
+    <key type="s" name="notes-path">
+      <default>''</default>
+      <summary>Notes folder path</summary>
+      <description>Custom path for storing notes. Leave empty for default location.</description>
+    </key>
+    <key type="s" name="theme">
+      <default>'dark'</default>
+      <summary>Menu background theme</summary>
+      <description>Choose between dark or light theme</description>
+    </key>
+  </schema>
+</schemalist>
