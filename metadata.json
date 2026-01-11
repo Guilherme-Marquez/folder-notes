@@ -1,7 +1,7 @@
 {
   "uuid": "folder-notes@pmetis.opendev",
   "name": "Folder Notes",
-  "description": "Manage notes directly from the GNOME Shell panel. Add, edit, and delete notes.",
+  "description": "Organize your notes in folders directly from the GNOME Shell panel. Create, edit, rename, and delete text notes and folders with a simple menu interface. Provide both light and dark themes",
   "shell-version": [
     "46",
     "48"
