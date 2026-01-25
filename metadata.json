@@ -1,11 +1,13 @@
 {
   "uuid": "folder-notes@pmetis.opendev",
   "name": "Folder Notes",
-  "description": "Organize your notes in folders directly from the GNOME Shell panel. Create, edit, rename, and delete text notes and folders with a simple menu interface. Provide both light and dark themes",
+  "description": "Organize your notes in folders directly from the GNOME Shell panel. Create, edit, rename, and delete text notes and folders with a simple menu interface. Provide both light and dark themes. **Note: This extension accesses the clipboard to support copy/paste operations (Ctrl+C/Ctrl+V) within the note editor.**",
   "shell-version": [
     "46",
     "48"
   ],
-  "version": 1,
-  "main": "extension.js"
+  "version": 2,
+  "url": "https://github.com/Guilherme-Marquez/folder-notes",
+  "settings-schema": "org.gnome.shell.extensions.folder-notes",
+  "buymeacoffee": "https://buymeacoffee.com/pmetis"
 }

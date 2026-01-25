@@ -4,7 +4,7 @@ import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/
 
 export default class FolderNotesPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
-        const settings = this.getSettings('org.gnome.shell.extensions.folder-notes');
+        const settings = this.getSettings();
 
         const page = new Adw.PreferencesPage();
         
@@ -21,6 +21,7 @@ export default class FolderNotesPreferences extends ExtensionPreferences {
         const pathEntry = new Gtk.Entry({
             text: settings.get_string('notes-path'),
             hexpand: true,
+            valign: Gtk.Align.CENTER,
         });
 
         pathEntry.connect('changed', () => {
@@ -54,6 +55,24 @@ export default class FolderNotesPreferences extends ExtensionPreferences {
         });
 
         themeGroup.add(themeRow);
+
+        const keyboardRow = new Adw.ActionRow({
+            title: 'Enable Clipboard Shortcuts',
+            subtitle: 'Allow Ctrl+C/Ctrl+V in note editor',
+        });
+
+        const keyboardSwitch = new Gtk.Switch({
+            active: settings.get_boolean('enable-clipboard-shortcuts'),
+            valign: Gtk.Align.CENTER,
+        });
+
+        keyboardSwitch.connect('notify::active', () => {
+            settings.set_boolean('enable-clipboard-shortcuts', keyboardSwitch.get_active());
+        });
+
+        keyboardRow.add_suffix(keyboardSwitch);
+        keyboardRow.activatable_widget = keyboardSwitch;
+        themeGroup.add(keyboardRow);
         page.add(themeGroup);
 
         window.add(page);

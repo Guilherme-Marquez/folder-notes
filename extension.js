@@ -11,13 +11,10 @@ import Gio from 'gi://Gio';
 export default class NotesExtension extends Extension {
 
     enable() {
-        this._settings = this.getSettings('org.gnome.shell.extensions.folder-notes');
+        this._settings = this.getSettings();
         this._notesDir = this._settings.get_string('notes-path') || 
             GLib.build_filenamev([GLib.get_home_dir(), 'NotesExtension']);
         this._lightTheme = this._settings.get_string('theme') === 'light';
-        
-        St.ThemeContext.get_for_stage(global.stage).get_theme()
-            .load_stylesheet(Gio.File.new_for_path(this.path + '/stylesheet.css'));
         
         this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
         this._indicator.add_child(new St.Icon({
@@ -272,6 +269,9 @@ export default class NotesExtension extends Extension {
     }
 
     _setupKeyBindings(text) {
+        if (!this._settings.get_boolean('enable-clipboard-shortcuts')) {
+            return; // Skip if user disabled clipboard shortcuts
+        }
         text.connect('key-press-event', (_, event) => {
             if (!(event.get_state() & Clutter.ModifierType.CONTROL_MASK)) 
                 return Clutter.EVENT_PROPAGATE;
@@ -411,6 +411,25 @@ export default class NotesExtension extends Extension {
     }
 
     disable() {
-        this._indicator?.destroy();
+        if (this._indicator) {
+            this._indicator.destroy();
+            this._indicator = null;
+        }
+        if (this._foldersSection) {
+            this._foldersSection.destroy();
+            this._foldersSection = null;
+        }
+        if (this._folderInputItem) {
+            this._folderInputItem.destroy();
+            this._folderInputItem = null;
+        }
+        if (this._editorSection) {
+            this._editorSection.destroy();
+            this._editorSection = null;
+        }
+        if (this._folderEntry) {
+            this._folderEntry.destroy();
+            this._folderEntry = null;
+        }
     }
 }

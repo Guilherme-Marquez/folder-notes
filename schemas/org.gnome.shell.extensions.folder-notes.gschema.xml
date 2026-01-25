@@ -11,5 +11,10 @@
       <summary>Menu background theme</summary>
       <description>Choose between dark or light theme</description>
     </key>
+    <key type="b" name="enable-clipboard-shortcuts">
+      <default>false</default>
+      <summary>Enable clipboard shortcuts</summary>
+      <description>Allow Ctrl+C/Ctrl+V copy/paste operations in the note editor</description>
+    </key>
   </schema>
 </schemalist>
