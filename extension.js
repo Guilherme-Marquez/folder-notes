@@ -266,6 +266,8 @@ export default class NotesExtension extends Extension {
         text.set_selection_color(bg);
 
         this._indicator.menu.box.remove_child(tempEntry);
+        tempEntry.destroy();
+        tempEntry = null;
     }
 
     _setupKeyBindings(text) {
@@ -411,25 +413,35 @@ export default class NotesExtension extends Extension {
     }
 
     disable() {
-        if (this._indicator) {
-            this._indicator.destroy();
-            this._indicator = null;
+        Main.panel.statusArea[this.uuid]?.destroy();
+
+        if (this._editorSection) {
+            this._editorSection.removeAll();
+            this._editorSection.destroy();
+            this._editorSection = null;
         }
+
         if (this._foldersSection) {
+            this._foldersSection.removeAll();
             this._foldersSection.destroy();
             this._foldersSection = null;
         }
+
         if (this._folderInputItem) {
             this._folderInputItem.destroy();
             this._folderInputItem = null;
         }
-        if (this._editorSection) {
-            this._editorSection.destroy();
-            this._editorSection = null;
-        }
+
         if (this._folderEntry) {
             this._folderEntry.destroy();
             this._folderEntry = null;
         }
+
+        if (this._indicator) {
+            this._indicator.destroy();
+            this._indicator = null;
+        }
+
+        this._settings = null;
     }
 }
