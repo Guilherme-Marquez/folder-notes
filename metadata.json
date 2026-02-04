@@ -6,8 +6,10 @@
     "46",
     "48"
   ],
-  "version": 2,
+  "version": 3,
   "url": "https://github.com/Guilherme-Marquez/folder-notes",
   "settings-schema": "org.gnome.shell.extensions.folder-notes",
-  "buymeacoffee": "https://buymeacoffee.com/pmetis"
+  "donations": {
+    "buymeacoffee": "pmetis"
+  }
 }
