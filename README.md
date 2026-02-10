@@ -16,6 +16,8 @@ Choose between light and dark themes for comfortable viewing.
 
 ## Installation
 
+[Download from GNOME Extensions](https://extensions.gnome.org/extension/9159/folder-notes/)
+
 1. **Clone or download this repository** into your GNOME Shell extensions directory:
     ```sh
     git clone https://github.com/Guilherme-Marquez/folder-notes.git ~/.local/share/gnome-shell/extensions/folder-notes@pmetis.opendev
